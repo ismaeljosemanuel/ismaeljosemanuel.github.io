@@ -489,6 +489,10 @@ html.solo-mesas,html.solo-mesas body{overflow:auto!important;height:auto!importa
 html.solo-mesas #mesas .rv{opacity:1!important;transform:none!important}
 .plan .t rect.m{fill:var(--surface);stroke:var(--fg);stroke-width:.5}.plan .t.on rect.m{fill:var(--wax);stroke:var(--wax)}.plan .t.on rect.m+text{fill:var(--wax-fg)}
 html:not(.unlocked){overflow:hidden}
+#mesas .mesa-search label{display:block;margin-bottom:10px;font:600 17px var(--body);letter-spacing:.02em;text-transform:none;color:var(--fg);text-align:left}
+#mesas .mesa-search input#q{box-sizing:border-box;width:100%;min-height:64px;padding:12px 16px;font:500 21px var(--body);background:#fff;color:#14203a;border:3px solid #2f9e66;border-radius:14px;box-shadow:0 0 0 5px rgba(47,158,102,.25);caret-color:#14203a;-webkit-appearance:none;appearance:none}
+#mesas .mesa-search input#q::placeholder{color:#5d6682;opacity:1}
+#mesas .mesa-search input#q:focus{outline:none;box-shadow:0 0 0 7px rgba(47,158,102,.45)}
 </style>
 </head>
 <body>
@@ -663,11 +667,11 @@ html:not(.unlocked){overflow:hidden}
     <div class="in">
       <div class="rv">
         <h2 id="mesah">Encuentra <em>tu mesa</em></h2>
-        <p class="lead">Escribe tu nombre o apellido y te mostramos dónde vas a sentarte.</p>
+        <p class="lead"><strong>Toca el cuadro blanco</strong> y escribe tu nombre. Te diremos tu mesa y cómo llegar.</p>
       </div>
       <div class="mesa-search">
-        <label for="q">Tu nombre</label>
-        <input type="text" id="q" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Ej.: Ana García" aria-controls="res">
+        <label for="q">👇 Escribe aquí tu nombre</label>
+        <input type="text" id="q" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="🔍 Tu nombre o apellido" enterkeyhint="search" aria-controls="res">
       </div>
       <ul class="res" id="res" aria-live="polite"></ul>
       <div class="hit" id="hit" hidden aria-live="polite"></div>
