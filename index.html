@@ -489,6 +489,8 @@ html.solo-mesas,html.solo-mesas body{overflow:auto!important;height:auto!importa
 html.solo-mesas #mesas .rv{opacity:1!important;transform:none!important}
 .plan .t rect.m{fill:var(--surface);stroke:var(--fg);stroke-width:.5}.plan .t.on rect.m{fill:var(--wax);stroke:var(--wax)}.plan .t.on rect.m+text{fill:var(--wax-fg)}
 html:not(.unlocked){overflow:hidden}
+#mesas .res li:not(.nores) button{box-sizing:border-box;width:100%;min-height:54px;margin-top:8px;padding:10px 14px;background:#fff;color:#14203a;border:2px solid #2f9e66;border-radius:10px;font-size:18px;cursor:pointer}
+#mesas .res li:not(.nores) button span{color:#1f7a4b;font-weight:600}
 #mesas .mesa-search label{display:block;margin-bottom:10px;font:600 17px var(--body);letter-spacing:.02em;text-transform:none;color:var(--fg);text-align:left}
 #mesas .mesa-search input#q{box-sizing:border-box;width:100%;min-height:64px;padding:12px 16px;font:500 21px var(--body);background:#fff;color:#14203a;border:3px solid #2f9e66;border-radius:14px;box-shadow:0 0 0 5px rgba(47,158,102,.25);caret-color:#14203a;-webkit-appearance:none;appearance:none}
 #mesas .mesa-search input#q::placeholder{color:#5d6682;opacity:1}
@@ -667,7 +669,7 @@ html:not(.unlocked){overflow:hidden}
     <div class="in">
       <div class="rv">
         <h2 id="mesah">Encuentra <em>tu mesa</em></h2>
-        <p class="lead"><strong>Toca el cuadro blanco</strong> y escribe tu nombre. Te diremos tu mesa y cómo llegar.</p>
+        <p class="lead">Escribe tu nombre o apellido y <strong>selecciona del desplegable</strong>.</p>
       </div>
       <div class="mesa-search">
         <label for="q">👇 Escribe aquí tu nombre</label>
@@ -1366,12 +1368,11 @@ var CONFIG = {
     all.sort(function(x,y){return score(norm(x.nombre))-score(norm(y.nombre))||x.nombre.localeCompare(y.nombre,"es");});
     var f=all.slice(0,8);
     if(!f.length){var li=document.createElement("li");li.className="nores";li.textContent="No encontramos ese nombre. Prueba con tu apellido o pregunta a los novios.";res.appendChild(li);return;}
-    if(f.length===1){show(f[0].mesa,f[0],false);return;}
     f.forEach(function(i){
       var li=document.createElement("li"),b=document.createElement("button");b.type="button";
       b.appendChild(document.createTextNode(i.nombre));
       var sp=document.createElement("span");sp.textContent=tableById(i.mesa).nombre;b.appendChild(sp);
-      b.addEventListener("click",function(){res.textContent="";q.value=i.nombre;show(i.mesa,i,true);});
+      b.addEventListener("click",function(){res.textContent="";q.value=i.nombre;q.blur();show(i.mesa,i,true);});
       li.appendChild(b);res.appendChild(li);
     });
     if(all.length>f.length){var more=document.createElement("li");more.className="nores";more.textContent="Hay "+(all.length-f.length)+" coincidencias más. Escribe también tu apellido para afinar.";res.appendChild(more);}
