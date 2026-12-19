@@ -1383,7 +1383,7 @@ var CONFIG = {
   /* Los nombres van cifrados; la clave solo está en el QR (después de #). */
   function descifrar(d){
     if(!d.datos) return Promise.resolve(d);
-    var k=location.hash.slice(1); if(!k) return Promise.resolve(null);
+    var k=location.hash.slice(1)||d.k||""; if(!k) return Promise.resolve(null);
     return crypto.subtle.importKey("raw",bytes(k),"AES-GCM",false,["decrypt"])
       .then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(d.iv)},key,bytes(d.datos));})
       .then(function(p){return JSON.parse(new TextDecoder().decode(p));});
