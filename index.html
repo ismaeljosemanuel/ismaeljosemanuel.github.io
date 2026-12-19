@@ -1389,11 +1389,10 @@ var CONFIG = {
       .then(function(p){return JSON.parse(new TextDecoder().decode(p));});
   }
   function aviso(texto){
-    if(!document.documentElement.classList.contains("solo-mesas")) return;
     sec.hidden=false; var p=document.getElementById("espera");
     if(!p){p=document.createElement("p");p.id="espera";p.className="lead";sec.querySelector(".in").appendChild(p);}
     p.textContent=texto; p.hidden=!texto;
-    Array.prototype.forEach.call(sec.querySelectorAll(".mesa-search,.plan,.plan-note"),function(x){x.style.display=texto?"none":"";});
+    Array.prototype.forEach.call(sec.querySelectorAll(".mesa-search,.plan,.plan-note,.rv .lead"),function(x){x.style.display=texto?"none":"";});
   }
   function cargar(d){
     descifrar(d).then(function(x){
@@ -1404,7 +1403,7 @@ var CONFIG = {
   fetch(url,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d) return;
     if(open(d)){ cargar(d); return; }
-    aviso("Las mesas se podrán consultar el 19 de diciembre a partir de las 13:00.");
+    aviso("Hoy, 19 de diciembre, a partir de las 13:00 podrás ver aquí en qué mesa estás y cómo llegar. Escanea el código QR de la entrada del salón.");
     var t=setInterval(function(){ if(open(d)){ clearInterval(t); cargar(d); } },15000);
   }).catch(function(){aviso("Sin conexión. Vuelve a escanear el código QR.");});
 })();
